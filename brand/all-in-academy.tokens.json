@@ -1,0 +1,688 @@
+{
+  "$version": "2025.10",
+  "$description": "ALL IN ACADEMY design tokens. Vietnamese-first competitive learning product. Primitive values are grouped separately from semantic UI roles.",
+  "color": {
+    "$description": "Color tokens. Use semantic tokens in UI components; use primitive tokens for illustration and brand artwork.",
+    "primitive": {
+      "$description": "Raw palette values from the approved visual direction and supporting accessible shades.",
+      "navy": {
+        "950": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0431,
+              0.0588,
+              0.0863
+            ],
+            "alpha": 1
+          },
+          "$description": "Main canvas #0B0F16."
+        },
+        "900": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0627,
+              0.0941,
+              0.1529
+            ],
+            "alpha": 1
+          },
+          "$description": "Primary panel #101827."
+        },
+        "850": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0745,
+              0.1137,
+              0.1765
+            ],
+            "alpha": 1
+          },
+          "$description": "Elevated panel #131D2D."
+        },
+        "800": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0902,
+              0.1373,
+              0.2157
+            ],
+            "alpha": 1
+          },
+          "$description": "Interactive surface #172337."
+        },
+        "700": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1333,
+              0.1922,
+              0.2784
+            ],
+            "alpha": 1
+          },
+          "$description": "Hover surface #223147."
+        },
+        "600": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1608,
+              0.2196,
+              0.2941
+            ],
+            "alpha": 1
+          },
+          "$description": "Default border #29384B."
+        },
+        "500": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2588,
+              0.3294,
+              0.4196
+            ],
+            "alpha": 1
+          },
+          "$description": "Strong border #42546B."
+        }
+      },
+      "silver": {
+        "50": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9725,
+              0.9804,
+              0.9882
+            ],
+            "alpha": 1
+          },
+          "$description": "Soft white #F8FAFC."
+        },
+        "100": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.902,
+              0.9098,
+              0.9294
+            ],
+            "alpha": 1
+          },
+          "$description": "Brand silver #E6E8ED."
+        },
+        "300": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7373,
+              0.7725,
+              0.8196
+            ],
+            "alpha": 1
+          },
+          "$description": "Secondary text #BCC5D1."
+        },
+        "500": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5804,
+              0.6392,
+              0.7216
+            ],
+            "alpha": 1
+          },
+          "$description": "Muted text #94A3B8."
+        }
+      },
+      "red": {
+        "600": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8824,
+              0.0235,
+              0
+            ],
+            "alpha": 1
+          },
+          "$description": "Championship red #E10600. Use primarily as a solid action background or decorative accent."
+        },
+        "400": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              0.3569,
+              0.3412
+            ],
+            "alpha": 1
+          },
+          "$description": "Accessible red accent #FF5B57 for text/icons on dark surfaces."
+        }
+      },
+      "blue": {
+        "500": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0.698,
+              1
+            ],
+            "alpha": 1
+          },
+          "$description": "Electric blue #00B2FF."
+        },
+        "600": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0.5451,
+              0.8588
+            ],
+            "alpha": 1
+          },
+          "$description": "Deeper blue #008BDB for selected fills and dark-on-light accents."
+        }
+      },
+      "gold": {
+        "500": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9608,
+              0.7176,
+              0
+            ],
+            "alpha": 1
+          },
+          "$description": "Victory gold #F5B700."
+        },
+        "400": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              0.7608,
+              0.2784
+            ],
+            "alpha": 1
+          },
+          "$description": "Readable achievement gold #FFC247."
+        }
+      },
+      "status": {
+        "success": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2078,
+              0.8157,
+              0.498
+            ],
+            "alpha": 1
+          },
+          "$description": "Success green #35D07F."
+        },
+        "warning": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              0.7608,
+              0.2784
+            ],
+            "alpha": 1
+          },
+          "$description": "Warning amber #FFC247."
+        }
+      }
+    },
+    "semantic": {
+      "$description": "Named roles for product UI. Prefer these instead of primitive tokens in components.",
+      "background": {
+        "canvas": {
+          "$type": "color",
+          "$value": "{color.primitive.navy.950}"
+        },
+        "panel": {
+          "$type": "color",
+          "$value": "{color.primitive.navy.900}"
+        },
+        "elevated": {
+          "$type": "color",
+          "$value": "{color.primitive.navy.800}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.primitive.navy.700}"
+        }
+      },
+      "text": {
+        "primary": {
+          "$type": "color",
+          "$value": "{color.primitive.silver.50}"
+        },
+        "secondary": {
+          "$type": "color",
+          "$value": "{color.primitive.silver.300}"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "{color.primitive.silver.500}"
+        },
+        "inverse": {
+          "$type": "color",
+          "$value": "{color.primitive.navy.950}"
+        },
+        "link": {
+          "$type": "color",
+          "$value": "{color.primitive.blue.500}"
+        },
+        "danger": {
+          "$type": "color",
+          "$value": "{color.primitive.red.400}"
+        },
+        "success": {
+          "$type": "color",
+          "$value": "{color.primitive.status.success}"
+        },
+        "warning": {
+          "$type": "color",
+          "$value": "{color.primitive.gold.400}"
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.primitive.navy.600}"
+        },
+        "strong": {
+          "$type": "color",
+          "$value": "{color.primitive.navy.500}"
+        },
+        "focus": {
+          "$type": "color",
+          "$value": "{color.primitive.blue.500}"
+        }
+      },
+      "action": {
+        "primaryBackground": {
+          "$type": "color",
+          "$value": "{color.primitive.red.600}"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              1,
+              1
+            ],
+            "alpha": 1
+          }
+        },
+        "secondaryBackground": {
+          "$type": "color",
+          "$value": "{color.primitive.navy.800}"
+        },
+        "secondaryForeground": {
+          "$type": "color",
+          "$value": "{color.primitive.silver.50}"
+        },
+        "focusRing": {
+          "$type": "color",
+          "$value": "{color.primitive.blue.500}"
+        }
+      },
+      "chip": {
+        "standard": {
+          "$type": "color",
+          "$value": "{color.primitive.blue.500}"
+        },
+        "allIn": {
+          "$type": "color",
+          "$value": "{color.primitive.gold.500}"
+        },
+        "label": {
+          "$type": "color",
+          "$value": "{color.primitive.navy.950}"
+        }
+      }
+    }
+  },
+  "typography": {
+    "$description": "Vietnamese-capable font families and text hierarchy.",
+    "fontFamily": {
+      "display": {
+        "$type": "fontFamily",
+        "$value": [
+          "Barlow Condensed",
+          "Arial Narrow",
+          "sans-serif"
+        ],
+        "$description": "Display headings, 600–800 weight. Load Vietnamese subset."
+      },
+      "body": {
+        "$type": "fontFamily",
+        "$value": [
+          "Be Vietnam Pro",
+          "system-ui",
+          "sans-serif"
+        ],
+        "$description": "Vietnamese-first interface, questions and long-form content. Load Vietnamese subset."
+      }
+    },
+    "fontWeight": {
+      "regular": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "medium": {
+        "$type": "fontWeight",
+        "$value": 500
+      },
+      "semibold": {
+        "$type": "fontWeight",
+        "$value": 600
+      },
+      "bold": {
+        "$type": "fontWeight",
+        "$value": 700
+      },
+      "heavy": {
+        "$type": "fontWeight",
+        "$value": 800
+      }
+    },
+    "fontSize": {
+      "caption": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.75,
+          "unit": "rem"
+        }
+      },
+      "small": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.875,
+          "unit": "rem"
+        }
+      },
+      "body": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1,
+          "unit": "rem"
+        }
+      },
+      "bodyLarge": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.125,
+          "unit": "rem"
+        }
+      },
+      "h3": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.25,
+          "unit": "rem"
+        }
+      },
+      "h2": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.5,
+          "unit": "rem"
+        }
+      },
+      "h1": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "rem"
+        }
+      },
+      "displayLarge": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2.5,
+          "unit": "rem"
+        }
+      },
+      "displayXL": {
+        "$type": "dimension",
+        "$value": {
+          "value": 3,
+          "unit": "rem"
+        }
+      }
+    },
+    "lineHeight": {
+      "tight": {
+        "$type": "number",
+        "$value": 1.1
+      },
+      "heading": {
+        "$type": "number",
+        "$value": 1.2
+      },
+      "body": {
+        "$type": "number",
+        "$value": 1.5
+      },
+      "bodyRelaxed": {
+        "$type": "number",
+        "$value": 1.6
+      }
+    }
+  },
+  "spacing": {
+    "$description": "4px base spacing scale. Use these named values consistently.",
+    "1": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.25,
+        "unit": "rem"
+      }
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.5,
+        "unit": "rem"
+      }
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      }
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      }
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.25,
+        "unit": "rem"
+      }
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      }
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "rem"
+      }
+    },
+    "10": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2.5,
+        "unit": "rem"
+      }
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": {
+        "value": 3,
+        "unit": "rem"
+      }
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "rem"
+      }
+    }
+  },
+  "radius": {
+    "sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.375,
+        "unit": "rem"
+      }
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.625,
+        "unit": "rem"
+      }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.875,
+        "unit": "rem"
+      }
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.125,
+        "unit": "rem"
+      }
+    },
+    "2xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      }
+    },
+    "pill": {
+      "$type": "dimension",
+      "$value": {
+        "value": 999,
+        "unit": "px"
+      }
+    }
+  },
+  "size": {
+    "touchTargetMin": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2.75,
+        "unit": "rem"
+      },
+      "$description": "44px design target for touch controls."
+    },
+    "contentMax": {
+      "$type": "dimension",
+      "$value": {
+        "value": 75,
+        "unit": "rem"
+      }
+    },
+    "mobileGutter": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      }
+    },
+    "desktopGutter": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      }
+    }
+  },
+  "motion": {
+    "fast": {
+      "$type": "duration",
+      "$value": {
+        "value": 120,
+        "unit": "ms"
+      }
+    },
+    "standard": {
+      "$type": "duration",
+      "$value": {
+        "value": 180,
+        "unit": "ms"
+      }
+    },
+    "transition": {
+      "$type": "duration",
+      "$value": {
+        "value": 240,
+        "unit": "ms"
+      }
+    },
+    "celebration": {
+      "$type": "duration",
+      "$value": {
+        "value": 420,
+        "unit": "ms"
+      }
+    }
+  }
+}

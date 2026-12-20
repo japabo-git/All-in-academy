@@ -1,0 +1,189 @@
+/* ALL IN ACADEMY — generated implementation layer from tokens.json */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Primitive brand palette */
+  --aia-navy-950: #0B0F16;
+  --aia-navy-900: #101827;
+  --aia-navy-850: #131D2D;
+  --aia-navy-800: #172337;
+  --aia-navy-700: #223147;
+  --aia-navy-600: #29384B;
+  --aia-navy-500: #42546B;
+  --aia-silver-50: #F8FAFC;
+  --aia-silver-100: #E6E8ED;
+  --aia-silver-300: #BCC5D1;
+  --aia-silver-500: #94A3B8;
+  --aia-red-600: #E10600;
+  --aia-red-400: #FF5B57;
+  --aia-blue-500: #00B2FF;
+  --aia-blue-600: #008BDB;
+  --aia-gold-500: #F5B700;
+  --aia-gold-400: #FFC247;
+  --aia-green-500: #35D07F;
+
+  /* Semantic UI colours */
+  --aia-color-bg-canvas: #0B0F16;
+  --aia-color-bg-panel: #101827;
+  --aia-color-bg-elevated: #172337;
+  --aia-color-bg-hover: #223147;
+  --aia-color-text-primary: #F8FAFC;
+  --aia-color-text-secondary: #BCC5D1;
+  --aia-color-text-muted: #94A3B8;
+  --aia-color-text-inverse: #0B0F16;
+  --aia-color-text-link: #00B2FF;
+  --aia-color-text-danger: #FF5B57;
+  --aia-color-text-success: #35D07F;
+  --aia-color-text-warning: #FFC247;
+  --aia-color-border-default: #29384B;
+  --aia-color-border-strong: #42546B;
+  --aia-color-border-focus: #00B2FF;
+  --aia-color-action-primary-bg: #E10600;
+  --aia-color-action-primary-fg: #FFFFFF;
+  --aia-color-action-secondary-bg: #172337;
+  --aia-color-action-secondary-fg: #F8FAFC;
+  --aia-color-chip-standard: #00B2FF;
+  --aia-color-chip-all-in: #F5B700;
+  --aia-color-chip-label: #0B0F16;
+
+  /* Typography */
+  --aia-font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --aia-font-body: "Be Vietnam Pro", system-ui, sans-serif;
+  --aia-font-weight-regular: 400;
+  --aia-font-weight-medium: 500;
+  --aia-font-weight-semibold: 600;
+  --aia-font-weight-bold: 700;
+  --aia-font-weight-heavy: 800;
+  --aia-text-caption: 0.75rem;
+  --aia-text-small: 0.875rem;
+  --aia-text-body: 1rem;
+  --aia-text-body-large: 1.125rem;
+  --aia-text-h3: 1.25rem;
+  --aia-text-h2: 1.5rem;
+  --aia-text-h1: 2rem;
+  --aia-text-display-large: 2.5rem;
+  --aia-text-display-xl: 3rem;
+  --aia-line-tight: 1.1;
+  --aia-line-heading: 1.2;
+  --aia-line-body: 1.5;
+  --aia-line-body-relaxed: 1.6;
+
+  /* Spacing: 4px base */
+  --aia-space-1: 0.25rem;
+  --aia-space-2: 0.5rem;
+  --aia-space-3: 0.75rem;
+  --aia-space-4: 1rem;
+  --aia-space-5: 1.25rem;
+  --aia-space-6: 1.5rem;
+  --aia-space-8: 2rem;
+  --aia-space-10: 2.5rem;
+  --aia-space-12: 3rem;
+  --aia-space-16: 4rem;
+
+  /* Shape and layout */
+  --aia-radius-sm: 0.375rem;
+  --aia-radius-md: 0.625rem;
+  --aia-radius-lg: 0.875rem;
+  --aia-radius-xl: 1.125rem;
+  --aia-radius-2xl: 1.5rem;
+  --aia-radius-pill: 999px;
+  --aia-size-touch-target-min: 2.75rem;
+  --aia-size-content-max: 75rem;
+  --aia-size-mobile-gutter: 1rem;
+  --aia-size-desktop-gutter: 1.5rem;
+
+  /* Motion */
+  --aia-motion-fast: 120ms;
+  --aia-motion-standard: 180ms;
+  --aia-motion-transition: 240ms;
+  --aia-motion-celebration: 420ms;
+
+  /* Effects: use glow sparingly; never as the only focus indicator */
+  --aia-shadow-panel: 0 12px 32px rgb(0 0 0 / 28%);
+  --aia-glow-blue: 0 0 18px rgb(0 178 255 / 20%);
+  --aia-glow-red: 0 0 18px rgb(225 6 0 / 18%);
+  --aia-focus-outline: 0 0 0 2px var(--aia-color-bg-canvas), 0 0 0 4px var(--aia-color-border-focus);
+}
+
+html {
+  color-scheme: dark;
+  font-family: var(--aia-font-body);
+  background: var(--aia-color-bg-canvas);
+  color: var(--aia-color-text-primary);
+}
+
+body {
+  margin: 0;
+  font-family: var(--aia-font-body);
+  font-size: var(--aia-text-body);
+  line-height: var(--aia-line-body);
+  background: var(--aia-color-bg-canvas);
+  color: var(--aia-color-text-primary);
+}
+
+h1, h2, h3, .aia-display {
+  font-family: var(--aia-font-display);
+  line-height: var(--aia-line-heading);
+  font-weight: var(--aia-font-weight-bold);
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button, [role="button"], input, select, textarea, a {
+  accent-color: var(--aia-color-border-focus);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--aia-focus-outline);
+}
+
+.aia-panel {
+  color: var(--aia-color-text-primary);
+  background: var(--aia-color-bg-panel);
+  border: 1px solid var(--aia-color-border-default);
+  border-radius: var(--aia-radius-lg);
+  box-shadow: var(--aia-shadow-panel);
+}
+
+.aia-button-primary {
+  min-height: var(--aia-size-touch-target-min);
+  padding: var(--aia-space-3) var(--aia-space-5);
+  color: var(--aia-color-action-primary-fg);
+  background: var(--aia-color-action-primary-bg);
+  border: 1px solid transparent;
+  border-radius: var(--aia-radius-md);
+  font-weight: var(--aia-font-weight-bold);
+  cursor: pointer;
+  transition: transform var(--aia-motion-fast) ease, filter var(--aia-motion-fast) ease;
+}
+
+.aia-button-primary:hover { filter: brightness(1.08); }
+.aia-button-primary:active { transform: translateY(1px); }
+
+.aia-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 var(--aia-space-3);
+  border-radius: var(--aia-radius-pill);
+  color: var(--aia-color-chip-label);
+  background: var(--aia-color-chip-standard);
+  font-family: var(--aia-font-display);
+  font-weight: var(--aia-font-weight-heavy);
+}
+
+.aia-chip--all-in { background: var(--aia-color-chip-all-in); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
