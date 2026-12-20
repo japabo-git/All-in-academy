@@ -1,6 +1,6 @@
 # ALL IN ACADEMY — Product & Implementation Specification
 
-**Version:** 0.2.1 (editorial revision of v0.2)  
+**Version:** 0.2.2  
 **Status:** Ready for coding-agent handoff  
 **Baseline:** Competitive knowledge game with player rankings, social challenges, and live audience prediction  
 **Initial launch:** Grade 8 mathematics, Vietnam  
@@ -15,14 +15,9 @@
 
 **Visual baseline:** Brand system pack in `brand/` and concept board in `inspiration/concept-board.jpg`. Do not invent alternate brand systems.
 
-**Revision notes (v0.2 → v0.2.1)**  
-- Clarified bankroll arithmetic (even-money stake, all-in edge cases, zero-bankroll finish).  
-- Named server-authority, idempotency, and deterministic state-machine requirements more explicitly.  
-- Recommended Glicko-2-style rating *with* rating deviation for provisional players; version the algorithm.  
-- Tightened question-bank validation (independent second check, no sole-author validation).  
-- Fixed terminology: “mức cam kết” / tokens for players; “điểm dự đoán” for audience; no casino language.  
-- Locked stage-1 scope and QA-before-implementation gate.  
-- Documented reversible defaults for open decisions.
+**Revision notes**  
+- **v0.2.2:** Added deterministic testing contract (frozen clock, seeds, golden fixtures, pure settlement, independent oracle, replay).  
+- **v0.2.1:** Bankroll arithmetic, server authority, idempotency, Glicko-2/Elo guidance, independent validation, terminology, Stage 1 gate, open-decision defaults.
 
 ---
 
@@ -177,7 +172,7 @@ Constraints:
 - Clamp stake to `min(requested, current_bankroll)`.  
 - At zero bankroll: player **still finishes** the match for accuracy statistics with stake forced to 0 on remaining questions. Do not silently drop them from the academic result.
 
-**Tip:** Unit-test settlement with fixtures for all-in, last-chip, zero-bankroll remainder, and duplicate submit.
+**Tip:** Unit-test settlement as a pure function against golden fixtures (see §16.1) for all-in, last-chip, zero-bankroll remainder, stake clamp, and duplicate submit.
 
 ### 4.5 Streaming-time reward (private)
 
@@ -297,9 +292,12 @@ The selector must:
 - Avoid excessive recent-match repetition  
 - Ensure pool size is sufficient before match creation  
 - Lock the selected set at match start  
-- Store **selection seed** and question IDs for reproducibility  
+- Accept an optional **selection seed**; if omitted, generate one and store it  
+- Store **selection seed**, algorithm id, pack id, and ordered question IDs on the match record  
 
-**Tip:** Prefer deterministic seeded selection over pure random so QA can replay identical papers.
+**Determinism contract:** Given the same pack version, seed, algorithm id, and recent-exclusion set, selection must produce the **identical ordered list** of question IDs. Unit tests must assert this with at least three fixed seeds.
+
+**Tip:** Prefer a pure function `selectQuestions(pack, seed, config, recentIds) → { questionIds, seed }` with no wall-clock or entropy inside the pure path.
 
 ---
 
@@ -593,7 +591,17 @@ Do not optimise solely for time-in-app. The educational objective is demonstrate
 
 Question bank + validation workflow, match state machine, wager system, settlement, player stats/profiles, basic leaderboards.
 
-**Acceptance gate:** complete 10-question match; no in-match repeats; locked wagers; correct arithmetic including all-in and zero-bankroll; timeouts settle correctly; results survive refresh/reconnect; leaderboards match independent calculation.
+**Acceptance gate (all must pass under deterministic fixtures):**
+
+- A complete 10-question match plays end-to-end.  
+- No in-match question repeats.  
+- Same seed + pack + config → same ordered question IDs.  
+- Wagers cannot change after lock.  
+- Settlement arithmetic matches golden tables (including all-in and zero-bankroll).  
+- Timeouts settle correctly under a **frozen clock**.  
+- Results survive refresh and reconnect from server state.  
+- Leaderboards and ratings match an **independent oracle** recalculation on the same event log.  
+- Duplicate submits are idempotent (no double credit/charge/rate).
 
 ### Stage 2 — Challenges
 
@@ -619,9 +627,49 @@ The coding agent must **not** be the sole approver of its own work.
 
 **Before implementation:** produce a separate **QA acceptance specification**.
 
+### 16.1 Deterministic testing contract (mandatory for Stage 1)
+
+Competitive logic must be testable **without flaky wall-clock or network timing**. Adopt these practices:
+
+| Concern | Requirement |
+|---------|-------------|
+| **Clock** | Inject a controllable clock (`now()`). Production uses real time; tests freeze or advance time explicitly. Never call system time inside pure settlement or state-transition functions. |
+| **Selection seed** | Match creation records `selectionSeed`, `packId`, `selectorAlgorithmId`, ordered `questionIds[]`. Re-running selection with the same inputs must yield the same IDs. |
+| **Pure settlement** | `settleQuestion({ bankroll, stake, outcome }) → { newBankroll, delta }` is a pure function. Same inputs → same outputs. No I/O. |
+| **State machine** | Transitions are a pure function of `(state, event, now)`. Illegal transitions reject; legal ones return the next state and any side-effect commands. |
+| **Idempotency** | Submits carry an idempotency key. Replaying the same key returns the original result; bankroll and rating change once. |
+| **Golden fixtures** | Commit tables of input → expected output for bankroll, zero-bankroll remainder, all-in, timeout, and illegal stake clamp. |
+| **Independent oracle** | QA (or a second module) recomputes accuracy, bankroll end-state, and ratings from the append-only event log and asserts equality with the product’s stored results. |
+| **Frozen question pack** | Tests use a versioned fixture pack (e.g. `pack-qa-v1`) with fixed IDs and answers — not live generation. |
+| **Replay** | Given a recorded match event log, the engine can rebuild the final match snapshot bit-for-bit (same bankroll, accuracy, ordered outcomes). |
+| **No hidden RNG** | Ranked paths must not call unseeded random. If randomness is required, it goes through a seeded PRNG whose seed is stored on the match. |
+
+**Recommended golden bankroll cases (minimum):**
+
+| Case | Start | Stake | Outcome | Expected end |
+|------|-------|-------|---------|--------------|
+| G1 | 12 | 3 | correct | 15 |
+| G2 | 12 | 3 | incorrect | 9 |
+| G3 | 12 | 3 | timeout | 9 |
+| G4 | 12 | 12 | correct (all-in) | 24 |
+| G5 | 12 | 12 | incorrect (all-in) | 0 |
+| G6 | 1 | 1 | incorrect | 0 |
+| G7 | 0 | 0 | correct | 0 (stake forced 0) |
+| G8 | 5 | 9 (over) | — | stake clamped to 5 before lock |
+
+**State-machine minimum coverage:** every permitted transition once; every illegal transition rejected; wager lock before answer clock; timeout from `WAGER_SELECTION` and from `ANSWERING`; full 10-question path to `MATCH_COMPLETED`.
+
+**Timer edge cases (frozen clock):**
+
+- Advance exactly to deadline → timeout transition fires once.  
+- Advance past deadline → still a single settlement.  
+- Submit at `deadline - 1ms` → accepted; at `deadline` or after → timeout path wins (document the inclusive boundary and test it).
+
+### 16.2 Scope of QA review
+
 QA must cover: state transitions, timer edges, wager arithmetic, zero-bankroll, uniqueness, version locking, ratings, leaderboard consistency, challenge fairness, prediction settlement, reconnect/duplicates, privacy/roles, minor safety, overlay leakage.
 
-Use deterministic fixtures with known expected outcomes. Defects require ID, severity, repro, expected/actual, evidence, owner, resolution, retest.
+Defects require: ID, severity, repro steps, expected, actual, evidence, owner, resolution, retest outcome.
 
 **Verification:** built correctly against the specification?  
 **Validation:** does the product create the intended competitive experience and motivate genuine learning?
