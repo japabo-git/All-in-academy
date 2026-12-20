@@ -4,7 +4,9 @@
 **Repository:** japabo-git/All-in-academy  
 **Default branch:** `main`  
 **Product baseline:** `docs/PRODUCT-SPEC.md` v0.2.2  
-**Current phase:** Pre-build product definition and independent QA preparation.
+**Current phase:** Pre-build product definition and independent QA preparation.  
+**Review branch:** `planning/competition-readiness-v1`  
+**Draft PR:** https://github.com/japabo-git/All-in-academy/pull/1 (open, not merged; documentation-only).
 
 ## Verified facts
 
@@ -29,6 +31,8 @@
 These are proposals for owner approval, not evidence that the product specification has already been amended or that legal advice has been obtained.
 
 ## Current artifacts
+
+The competition-readiness changes are submitted as draft PR #1. `main` has not been changed. The PR is intentionally unmerged pending product-owner decisions, independent QA-spec review, and legal/safeguarding clearance.
 
 - Product baseline: `docs/PRODUCT-SPEC.md`
 - Brand baseline: `brand/brand-guide.md`
