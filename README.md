@@ -1,16 +1,31 @@
 # All-in-academy
 
-Cloud store for ALL IN ACADEMY.
+Product, brand, and implementation handoff workspace for ALL IN ACADEMY.
 
-## In this repo
+## Current status
 
-- `docs/PRODUCT-SPEC.md` — product and implementation specification **v0.2.1** (baseline for agents)
-- `brand/` — brand system v0.1, unpacked (guide, tokens, CSS, QA checks, reference board, original zip)
-- `inspiration/concept-board.jpg` — concept board from the brief
-- `AGENTS.md` — map for coding agents
+**Pre-build planning.** This repository is not yet a runnable application. The current product baseline is Product Spec **v0.2.2**. No application source, automated product test suite, or deployment configuration is present yet.
+
+## Source of truth
+
+- `docs/PRODUCT-SPEC.md` — product and implementation baseline v0.2.2.
+- `docs/COMPETITION-READINESS-PLAN.md` — competition format, research comparison, Vietnam release risks, decisions, delivery pipeline, and event SOP.
+- `docs/QA-ACCEPTANCE-SPEC.md` — Stage 1 testable acceptance contract; requires independent approval before coding.
+- `docs/PROJECT-STATUS.md` — verified state, decisions, blockers, and backlog.
+- `brand/` — working brand system, guide, tokens, reference board, and brand-only QA checks.
+- `inspiration/concept-board.jpg` — concept board from the brief.
+- `AGENTS.md` — instructions and document map for coding agents.
+
+## Delivery boundary
+
+Stage 1 only: a fair 10-question Grade 8 mathematics match, independently checked question pack, player results, and same-paper event leaderboard. Audience prediction, live overlay, clubs, and advanced tournament features are deferred until Stage 1 passes independent QA.
+
+The public Vietnam pilot must not ship the current card/chip/wager or chip-to-streaming-time mechanics until the applicable legal classification and child-safeguarding review are complete.
 
 ## Workspace
 
-Build bots clone this repository once, to `~/all-in-academy`, and work on `main`.
+Build agents use this repository as the single source of truth. Do not create a second clone or remote. The default branch is `main`.
 
-This repository is currently **public**. Do not commit a child's real name, school, parent contact, reward balance, or API keys.
+## Public-repository privacy
+
+Do not commit a child's real name, school, class, parent contact, precise location, timetable, private reward details, credentials, or API keys.
