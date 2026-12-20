@@ -1,0 +1,47 @@
+// QA Fixture F5 — Leaderboard hand-count fixture (three players A, B, C)
+// Source of truth: docs/QA-STAGE-1-ACCEPTANCE-SPEC.md Section 2 (Fixture F5) / Section 3H
+// QA independently computes expected leaderboards and rating deltas. Builder must NOT supply these numbers.
+{
+  "fixtureId": "F5",
+  "name": "Leaderboard hand-count fixture",
+  "players": [
+    {
+      "playerId": "PLAYER-A", "pseudonym": "Học sinh A",
+      "startBankroll": 12, "finalBankroll": 20, "netBankrollChange": 8,
+      "correct": 8, "incorrect": 1, "timeout": 1, "total": 10,
+      "accuracy": 0.80,
+      "qaComputedRatingDelta": 160,
+      "qaComputedNewRating": 1660
+    },
+    {
+      "playerId": "PLAYER-B", "pseudonym": "Học sinh B",
+      "startBankroll": 12, "finalBankroll": 8,  "netBankrollChange": -4,
+      "correct": 6, "incorrect": 3, "timeout": 1, "total": 10,
+      "accuracy": 0.60,
+      "qaComputedRatingDelta": 60,
+      "qaComputedNewRating": 1560
+    },
+    {
+      "playerId": "PLAYER-C", "pseudonym": "Học sinh C",
+      "startBankroll": 12, "finalBankroll": 2,  "netBankrollChange": -10,
+      "correct": 4, "incorrect": 5, "timeout": 1, "total": 10,
+      "accuracy": 0.40,
+      "qaComputedRatingDelta": -40,
+      "qaComputedNewRating": 1460
+    }
+  ],
+  "qaIndependentRatingFormula": "base 1500; delta = correct*25 - incorrect*25 - timeout*15 (illustrative; production algorithm versioned glicko2-v1/elo-v1 must match within documented tolerance)",
+  "expectedLeaderboards": {
+    "accuracyDesc":  [ "PLAYER-A (80%)", "PLAYER-B (60%)", "PLAYER-C (40%)" ],
+    "bankrollDesc":  [ "PLAYER-A (20)",  "PLAYER-B (8)",   "PLAYER-C (2)"  ],
+    "ratingDesc":    [ "PLAYER-A (1660)","PLAYER-B (1560)","PLAYER-C (1460)"]
+  },
+  "consistencyChecks": {
+    "accuracyOrderEqualsBankrollOrder": true,
+    "accuracyOrderEqualsRatingOrder": true,
+    "streamingTimeRewardNeverShown": true,
+    "conversionRateNeverShown": true,
+    "realChildIdentityNeverShown": true,
+    "pseudonymOnly": true
+  }
+}

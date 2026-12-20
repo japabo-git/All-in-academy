@@ -1,0 +1,39 @@
+// QA Fixture F2 — Full-match arithmetic (edge cases: all-in, timeout, zero)
+// Source of truth: docs/QA-STAGE-1-ACCEPTANCE-SPEC.md Section 2 (Fixture F2)
+// All numbers recomputed independently by QA.
+{
+  "fixtureId": "F2",
+  "name": "Full-match arithmetic sequence",
+  "startingBankroll": 12,
+  "conversionRate": { "chip": 1, "streamingMinutes": 5, "note": "private; never on overlay/audience" },
+  "sequence": [
+    { "q": 1,  "stake": 2,  "outcome": "correct",  "bankrollAfter": 14,  "netChange": 2,  "notes": "stake returned + equal winnings" },
+    { "q": 2,  "stake": 3,  "outcome": "incorrect","bankrollAfter": 11,  "netChange": -3, "notes": "stake lost" },
+    { "q": 3,  "stake": 4,  "outcome": "timeout",  "bankrollAfter": 7,   "netChange": -4, "notes": "timeout costs stake" },
+    { "q": 4,  "stake": 1,  "outcome": "correct",  "bankrollAfter": 8,   "netChange": 1   },
+    { "q": 5,  "stake": 8,  "outcome": "all-in-correct", "bankrollAfter": 16, "netChange": 8, "notes": "bankroll doubles" },
+    { "q": 6,  "stake": 5,  "outcome": "incorrect","bankrollAfter": 11,  "netChange": -5  },
+    { "q": 7,  "stake": 2,  "outcome": "correct",  "bankrollAfter": 13,  "netChange": 2   },
+    { "q": 8,  "stake": 3,  "outcome": "timeout",  "bankrollAfter": 10,  "netChange": -3  },
+    { "q": 9,  "stake": 4,  "outcome": "correct",  "bankrollAfter": 14,  "netChange": 4   },
+    { "q": 10, "stake": 14, "outcome": "all-in-incorrect", "bankrollAfter": 0, "netChange": -14, "notes": "bankroll zero; still finishes" }
+  ],
+  "expectedFinal": {
+    "finalBankroll": 0,
+    "netChipChange": -12,
+    "streamingTimeRewardMinutes": 0,
+    "correctCount": 5,
+    "incorrectCount": 3,
+    "timeoutCount": 2,
+    "totalQuestions": 10,
+    "accuracy": "50%",
+    "allInAttempts": 2,
+    "allInWins": 1,
+    "allInLosses": 1,
+    "largestWinningStake": 8,
+    "largestLosingStake": 14,
+    "noNegativeBankroll": true,
+    "noBorrowing": true
+  },
+  "recomputeCheck": "12 +2 -3 -4 +1 +8 -5 +2 -3 +4 -14 = 0"
+}

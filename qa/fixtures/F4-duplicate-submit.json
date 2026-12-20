@@ -1,0 +1,25 @@
+// QA Fixture F4 — Duplicate submit / idempotency
+// Source of truth: docs/QA-STAGE-1-ACCEPTANCE-SPEC.md Section 2 (Fixture F4) / Section 3J
+{
+  "fixtureId": "F4",
+  "name": "Idempotent answer submission",
+  "scenario": "Same answer submitted twice with the same idempotency key must settle exactly once.",
+  "bankrollBefore": 10,
+  "stake": 3,
+  "answer": "C",
+  "submissions": [
+    { "call": 1, "idempotencyKey": "ans-Q007-device-abc", "answer": "C", "outcome": "settled once", "bankrollAfter": 7 },
+    { "call": 2, "idempotencyKey": "ans-Q007-device-abc", "answer": "C", "outcome": "duplicate ignored (no state change)", "bankrollAfter": 7 },
+    { "call": 3, "idempotencyKey": "ans-Q007-device-xyz", "answer": "C", "outcome": "rejected - answer already locked", "bankrollAfter": 7 }
+  ],
+  "expected": {
+    "bankrollChangesOnce": true,
+    "ratingUpdatesOnce": true,
+    "auditEventsCreatedOnce": true,
+    "noDoubleCredit": true,
+    "noDoubleDeduct": true,
+    "noDoubleRate": true,
+    "noDoubleSettle": true,
+    "differentKeyAfterSettlementRejected": true
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "ALL IN ACADEMY — Đại chiến học kỳ I",
+  "short_name": "All In Academy",
+  "description": "Đấu trí bằng kiến thức. Trò chơi kiến thức Toán lớp 8 — Đại chiến học kỳ I.",
+  "lang": "vi",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0B0F16",
+  "theme_color": "#E10600",
+  "icons": [
+    {
+      "src": "/icons.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

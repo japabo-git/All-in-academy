@@ -1,16 +1,32 @@
-# All-in-academy
+# React + TypeScript + Vite
 
-Cloud store for ALL IN ACADEMY.
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-## In this repo
+Currently, two official plugins are available:
 
-- `docs/PRODUCT-SPEC.md` — product and implementation specification **v0.2.1** (baseline for agents)
-- `brand/` — brand system v0.1, unpacked (guide, tokens, CSS, QA checks, reference board, original zip)
-- `inspiration/concept-board.jpg` — concept board from the brief
-- `AGENTS.md` — map for coding agents
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Workspace
+## React Compiler
 
-Build bots clone this repository once, to `~/all-in-academy`, and work on `main`.
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-This repository is currently **public**. Do not commit a child's real name, school, parent contact, reward balance, or API keys.
+## Expanding the Oxlint configuration
+
+If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+
+```json
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "options": {
+    "typeAware": true
+  },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
+}
+```
+
+See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.

@@ -1,0 +1,28 @@
+// QA Fixture F1 — Grade 8 question bank (10 locked questions)
+// Source of truth: docs/QA-STAGE-1-ACCEPTANCE-SPEC.md Section 2 (Fixture F1)
+// QA independently owns these expected numbers. Builder must not alter them.
+{
+  "fixtureId": "F1",
+  "name": "Grade 8 question bank (locked at match start)",
+  "grade": 8,
+  "questionCount": 10,
+  "seed": "qa-stage1-f1-2026-12-21",
+  "curriculumSource": "CURRICULUM_DERIVED",
+  "expected": {
+    "allQuestionIdsDistinct": true,
+    "questionVersionLockedAtReady": true,
+    "bankVersionUsedEqualsVersionAtLockTime": true
+  },
+  "questions": [
+    { "questionId": "Q001", "topic": "Polynomials", "difficulty": "Easy",   "version": "v1", "correctAnswer": "A", "expectedTimeS": 30 },
+    { "questionId": "Q002", "topic": "Algebraic identities", "difficulty": "Easy",   "version": "v1", "correctAnswer": "B", "expectedTimeS": 30 },
+    { "questionId": "Q003", "topic": "Quadrilaterals",        "difficulty": "Medium", "version": "v1", "correctAnswer": "C", "expectedTimeS": 45 },
+    { "questionId": "Q004", "topic": "Algebraic identities", "difficulty": "Medium", "version": "v1", "correctAnswer": "A", "expectedTimeS": 45 },
+    { "questionId": "Q005", "topic": "Polynomials",           "difficulty": "Medium", "version": "v1", "correctAnswer": "D", "expectedTimeS": 45 },
+    { "questionId": "Q006", "topic": "Quadrilaterals",        "difficulty": "Hard",   "version": "v1", "correctAnswer": "B", "expectedTimeS": 60 },
+    { "questionId": "Q007", "topic": "Thales' theorem",       "difficulty": "Hard",   "version": "v1", "correctAnswer": "C", "expectedTimeS": 60 },
+    { "questionId": "Q008", "topic": "Data and charts",       "difficulty": "Medium", "version": "v1", "correctAnswer": "A", "expectedTimeS": 45 },
+    { "questionId": "Q009", "topic": "Algebraic identities", "difficulty": "Hard",   "version": "v1", "correctAnswer": "D", "expectedTimeS": 60 },
+    { "questionId": "Q010", "topic": "Polynomials",           "difficulty": "Hard",   "version": "v1", "correctAnswer": "B", "expectedTimeS": 60 }
+  ]
+}

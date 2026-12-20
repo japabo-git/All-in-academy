@@ -1,0 +1,15 @@
+/* ALL IN ACADEMY — global base. Brand tokens imported centrally; components
+   use semantic tokens (var(--aia-*)), never raw hex outside tokens.css. */
+@import '../brand/tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+#root {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
