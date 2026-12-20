@@ -46,7 +46,7 @@ This document does not authorise public release. The Vietnam legal classificatio
 
 | Gate | Required evidence | Failure behaviour |
 |---|---|---|
-| QA- PRE-01 | Product owner approves the competition format, ranking, tie, and practice/ranked rules. | Stop; resolve ambiguity before implementation. |
+| QA-PRE-01 | Product owner approves the competition format, ranking, tie, and practice/ranked rules. | Stop; resolve ambiguity before implementation. |
 | QA-PRE-02 | Independent reviewer approves this test specification and fixtures. | Stop; no implementation handoff. |
 | QA-PRE-03 | Grade 8 curriculum series, semester scope, topic blueprint, and language standard are confirmed. | Do not label a question pack as curriculum-complete. |
 | QA-PRE-04 | Each question's provenance and copyright/licensing status is recorded. | Exclude uncertain items from ranked packs. |
@@ -89,8 +89,8 @@ No live AI generation, uncontrolled random values, or wall-clock reads are permi
 | Test ID | Scenario | Expected result |
 |---|---|---|
 | Q-BANK-001 | Import a valid question with all mandatory metadata | Item is stored with immutable ID/version and review status. |
-| Q-BANK-002 | Missing answer, solution, curriculum tag, source status, or language review | Item is rejected from ranked eligibility with an actionable validation error. |
-| Q-BANK-003 | Mathematical reviewer and language reviewer both approve | Item becomes eligible for the approved pack. |
+| Q-BANK-002 | Missing answer, solution, curriculum tag, source/rights status, Vietnamese wording, required English translation, or either language review | Item is rejected from ranked eligibility with an actionable validation error. |
+| Q-BANK-003 | Mathematical reviewer and independent Vietnamese/English language review both approve | Item becomes eligible for the approved pack. |
 | Q-BANK-004 | Either reviewer rejects the item | Item cannot enter a ranked pack. |
 | Q-BANK-005 | Source or rights status is unknown | Item remains excluded from ranked packs. |
 | Q-SEL-001 | Same pack/config/seed/recent-exclusion set is selected repeatedly | Identical ordered question IDs every time. |
