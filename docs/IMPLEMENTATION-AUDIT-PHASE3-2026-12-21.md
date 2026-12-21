@@ -38,12 +38,16 @@ That is acceptable for a local prototype, but not for tamper-resistant ranked co
 | AIA-AUD-011 | Medium | Provenance and difficulty calibration are unsubstantiated. | Most items lack `sourceReference`; all are marked `validated` without an item-by-item independent review record. Difficulty bands have no observed item-performance evidence. | Keep content labelled curriculum-derived, not past exam; add source mapping/reviewer evidence; treat difficulty as provisional. |
 | AIA-AUD-012 | Medium | “Ranked” overstates current capability. | One local profile; no participant identity, cross-device persistence or shared board source. | Label current records local-only until server-backed cohort scoring exists. |
 | AIA-AUD-013 | Low | Q008 mixed “greater than 8” with “8 or higher”. | Vietnamese wording conflicted with the calculation and English version. | Corrected in this PR. |
+| AIA-AUD-014 | High | The new Hangul regression test used an invalid, over-escaped Unicode property expression. | Node 22.16 rejected `/\\p{Script=Hangul}/u` at parse time, which would prevent the test file from loading. | Corrected to `/\p{Script=Hangul}/u`; Node parsing and sample positive/negative checks passed. Full Vitest suite remains unrun. |
+| AIA-AUD-015 | Low | An existing test title claimed every answer key was independently recomputed, but its body only spot-checked selected keys. | Test description overstated the assurance actually provided. | Renamed the test to accurately state that it spot-checks selected answer keys. Complete item-by-item validation remains outstanding. |
 
 ## Small source correction included in this PR
 
 - Replaced Q007 with a Grade 8 application of Thales' theorem in a triangle.
 - Preserved answer option C and added curriculum reference metadata.
-- Added regression checks for the topic, equation, answer key and stray Hangul.
+- Added regression checks for the topic, equation, answer option text and stray Hangul.
+- Corrected the Unicode property regex so the test file parses; verified the regex against Hangul and non-Hangul samples with Node 22.16.
+- Renamed the answer-key test to describe its actual spot-check scope; corrected the stale Q007 `90°` comment.
 - Clarified Q008 as scores of 8 or higher.
 
 No Phase 4 files were changed. RAK-4 is not marked complete.
@@ -53,7 +57,7 @@ No Phase 4 files were changed. RAK-4 is not marked complete.
 - Inspected pushed source, package manifest, tests, QA documents, fixtures, PWA shell and remote branch/file list.
 - No remote CI workflow or recorded test run was present on `main`.
 - Could not run `npm ci`, build or Vitest because the execution container could not reach GitHub.
-- The added Q007 regression test is committed but has **not** been executed here.
+- The added Q007 regression test is committed. Its Unicode-property regex was independently parse-checked with Node 22.16, but the complete Vitest suite has **not** been executed here.
 - This is a static source audit, not a production penetration test or release sign-off.
 
 ## Required next actions
