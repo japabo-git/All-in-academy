@@ -64,12 +64,14 @@ describe('QUESTION_BANK (Fixture F1)', () => {
     expect(q007.solutionVi).toContain('AD/DB = AE/EC');
     expect(q007.correctAnswer).toBe('C');
     expect(q007.sourceReference).toContain('Thales theorem in a triangle');
+    expect(q007.options.find((option) => option.id === 'C')?.textVi).toBe('3 cm');
+    expect(q007.solutionVi).toContain('3/2 = 4,5/EC');
     expect(3 / 2).toBeCloseTo(4.5 / 3);
   });
 
   it('Q007 Vietnamese solution contains no stray Hangul characters', () => {
     const q007 = findQuestion('Q007')!;
-    expect(q007.solutionVi).not.toMatch(/\\p{Script=Hangul}/u);
+    expect(q007.solutionVi).not.toMatch(/\p{Script=Hangul}/u);
   });
 
   it('every answer key matches its solution path (independent recomputation)', () => {
@@ -77,7 +79,7 @@ describe('QUESTION_BANK (Fixture F1)', () => {
     expect(findQuestion('Q001')!.correctAnswer).toBe('A'); // 4x² − 2x + 2
     expect(findQuestion('Q002')!.correctAnswer).toBe('B'); // x² − 9
     expect(findQuestion('Q005')!.correctAnswer).toBe('D'); // 3x³ − 4x² + 6x − 7
-    expect(findQuestion('Q007')!.correctAnswer).toBe('C'); // 90°
+    expect(findQuestion('Q007')!.correctAnswer).toBe('C'); // EC = 3 cm
     expect(findQuestion('Q009')!.correctAnswer).toBe('D'); // 29
     expect(findQuestion('Q010')!.correctAnswer).toBe('B'); // 37
   });
