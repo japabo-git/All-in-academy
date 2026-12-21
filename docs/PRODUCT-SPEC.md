@@ -1,6 +1,6 @@
 # ALL IN ACADEMY — Product & Implementation Specification
 
-**Version:** 0.2.3  
+**Version:** 0.2.4  
 **Status:** Ready for coding-agent handoff  
 **Baseline:** Competitive knowledge game with player rankings, social challenges, and live audience prediction  
 **Initial launch:** Grade 8 mathematics, Vietnam  
@@ -16,7 +16,7 @@
 **Visual baseline:** Brand system pack in `brand/` and concept board in `inspiration/concept-board.jpg`. Do not invent alternate brand systems.
 
 **Revision notes**  
-- **v0.2.3:** Small learning-quality patch: preserve question visibility, interleave topic order, add structured misconception tags, and improve the existing post-match review. No new product module or match phase.
+- **v0.2.4:** Integrity audit corrections: define wager-window timeout and stake accounting; separate bankroll risk from confidence; defer ratings and expanded leaderboards to comparable competition; clarify stage gates and answer-specific feedback.
 - **v0.2.2:** Added deterministic testing contract (frozen clock, seeds, golden fixtures, pure settlement, independent oracle, replay).  
 - **v0.2.1:** Bankroll arithmetic, server authority, idempotency, Glicko-2/Elo guidance, independent validation, terminology, Stage 1 gate, open-decision defaults.
 
@@ -138,6 +138,8 @@ The player sees the question **before** choosing a wager (informed stake, not bl
 
 The wager locks before the answer clock starts.
 
+**Wager-window timeout:** If the player does not lock a valid wager before the 8-second window ends, the system records a **0-chip/no-wager** for that question and proceeds to the answer phase. It must not place a stake on the player's behalf or treat the missed wager window as an incorrect answer. A 0-chip wager is also mandatory when the bankroll is already zero. Record whether a zero stake was selected because of timeout or zero balance.
+
 The player cannot:
 
 - Change a wager after lock  
@@ -146,13 +148,13 @@ The player cannot:
 - Change an answer after submission  
 - Use hints, external calculators, AI, or textbooks in ranked matches  
 
-Practice mode may offer hints and explanations but **must not** affect competitive ratings.
+Practice mode is outside the Stage 1 scope. Any future practice mode may offer hints and explanations but **must not** affect competitive rankings or bankroll.
 
 ### 4.4 Bankroll rules
 
 **Starting bankroll:** 12 chips (whole tokens only).
 
-The player may stake any integer from **1** to **entire available bankroll**.
+The player may stake any integer from **1** to **entire available bankroll** when they submit a valid wager; a wager-window timeout and a zero bankroll use the defined 0-chip/no-wager state.
 
 | Outcome | Bankroll effect |
 |---------|-----------------|
@@ -161,6 +163,8 @@ The player may stake any integer from **1** to **entire available bankroll**.
 | Timeout | Stake lost (net −stake) |
 | All-in correct | Bankroll **doubles** (equivalent to staking full bankroll at even money) |
 | All-in incorrect | Bankroll becomes **zero** |
+
+**Accounting convention:** A locked stake is a commitment, not an immediate debit. Keep the bankroll unchanged during wager selection and answering; apply the net change exactly once when the question settles. This makes the formulas below unambiguous and prevents a double debit. A reserved-balance display, if used, must reconcile to these same final balances.
 
 **Formulas (even money)**
 
@@ -188,7 +192,7 @@ final_reward_minutes = final_bankroll × conversion_rate
 
 There is no artificial in-game bankroll or reward cap.
 
-This is a **private, parent-controlled** reward. It must **never** appear on public profiles, leaderboards, stream overlays, or audience screens.
+This is a **private, parent-controlled** reward. It must **never** appear on public profiles, leaderboards, stream overlays, or audience screens. It is a family rule, not a platform payout or proof of academic mastery. The product must not redeem it automatically or expose the conversion rate publicly. Because it links risk-taking to a real privilege for a minor, the responsible parent must explicitly approve the arrangement and may disable it; this remains a product-policy decision, not an automatic default.
 
 Support a configurable conversion rate and optional parent-controlled redemption schedule.
 
@@ -197,28 +201,21 @@ Support a configurable conversion rate and optional parent-controlled redemption
 Do **not** rank academic ability solely by final bankroll.
 
 Track at least:
+- Accuracy, questions attempted and correct answers.
+- Topic-level accuracy with sample counts.
+- Average answer time.
+- Starting and final bankroll, and net chip change.
+- Largest winning and losing stakes.
+- All-in attempts and outcomes.
+- Wager size relative to bankroll, zero-stake timeouts and all-in frequency. These describe **risk behaviour only**, not confidence.
 
-- Accuracy, questions attempted, correct answers  
-- Topic-level accuracy  
-- Average answer time  
-- Starting / final bankroll, net chip change  
-- Largest winning and losing stakes  
-- All-in attempts and outcomes  
-- Wager size relative to bankroll (risk profile)  
-- Confidence calibration (stake vs outcome)
+**Stage 1 leaderboard views (separate, never merged into one score):**
+- Accuracy / number of correct answers (academic result).
+- Final bankroll (game-performance result).
 
-**Leaderboard views (separate, never merged into one score):**
+Do not calculate or display a confidence score or risk-adjusted academic score in Stage 1. Wager size is influenced by risk preference and must not be treated as a probability estimate. Do not apply a Brier score to raw stake sizes.
 
-- Accuracy  
-- Competitive rating  
-- Bankroll performance  
-- Risk-adjusted performance  
-
-This prevents a lucky high-risk run from being presented as superior mathematical ability.
-
-**Technique (risk-adjusted):** Prefer a simple, documented metric first (e.g. accuracy × log-scale bankroll growth, or Brier-style calibration on stake sizes). Version the formula (`risk-adj-v1`).
-
----
+Risk-adjusted ranking is deferred. It may only be introduced after a defensible metric is specified, independently reviewed, and shown not to misrepresent academic mastery.
 
 ### 4.7 Post-match learning review (Stage 1; no new subsystem)
 
@@ -229,7 +226,7 @@ For each question, show:
 - The correct answer.
 - The existing worked solution, formatted as readable steps where available.
 - A concise explanation of the relevant method or concept.
-- A common mistake / misconception note when the question has a validated applicable tag.
+- A misconception note only when validated feedback is mapped to the answer the player actually selected; otherwise show the worked solution without inferring the cause.
 
 At match level, show:
 - Overall accuracy.
@@ -262,7 +259,7 @@ Each question record must include:
 - Correct answer  
 - Full worked solution  
 - Common mistakes  
-- Optional structured `misconception_tags[]` identifying specific error patterns a wrong answer may indicate (e.g. sign error, incorrect identity selection, distribution error). Tags must be reviewed against the worked solution; do not infer a misconception where multiple causes are plausible.  
+- Optional `answer_feedback` mapping each answer option ID to its concise explanation and, where validated, its specific `misconception_tag`. Show a misconception note only when it is mapped to the answer the player actually selected. Do not infer a misconception from a generic wrong answer when multiple causes are plausible. For free-response questions, only show a misconception label when a validated answer classifier can identify it reliably.  
 - Expected answer time  
 - Source classification  
 - Source reference or URL (where applicable)  
@@ -334,48 +331,29 @@ The selector must:
 
 Leaderboards are a primary product feature, not a later cosmetic.
 
-### 6.1 Separate leaderboard categories
+### 6.1 Stage 1 leaderboard contract
 
-At minimum:
+Stage 1 supports only one configured competition cohort. This is a fixed cohort/configuration, not a Stage 4 event-management feature. Players must be ranked from comparable results: the same question-pack version, ordered question set, time limits, and scoring rules.
 
-1. Global player rating  
-2. Friends  
-3. Club  
-4. Event  
-5. Weekly  
-6. Seasonal  
-7. Accuracy  
-8. Bankroll  
-9. Risk-adjusted performance  
+Provide two separate views:
+- **Academic result:** number correct and accuracy. Players with equal results share a rank; do not invent a skill rating from one solo match.
+- **Game result:** final bankroll, shown separately and never used as a proxy for knowledge.
 
-Do not collapse these into one ranking.
+Allow exactly one eligible ranked attempt per pseudonymous player for a given Stage 1 cohort/question-set version. A retry after a verified technical failure requires an auditable invalidation of the original attempt; do not silently replace results. Do not combine accuracy and bankroll into a composite score. Do not rank players from different question sets or pack versions together unless an independently validated difficulty-equating method exists.
 
-### 6.2 Rating system
+Friends, club, global, seasonal and risk-adjusted rankings are later-stage capabilities, not Stage 1 requirements.
 
-**Default recommendation for v1:** a **versioned Glicko-2-style** (or Elo with provisional K and uncertainty) rating that accounts for:
+### 6.2 Rating system — deferred beyond Stage 1
 
-- Opponent strength (for head-to-head)  
-- Match outcome and question-set difficulty (for solo ranked)  
-- Match completion  
-- Sufficient sample size  
-- Rating uncertainty for new players (**rating deviation / RD**)  
+Do not implement Elo or Glicko for solo Stage 1 matches. Those systems compare competitive outcomes between opponents; a solo quiz on randomly selected papers does not provide the same comparison basis.
 
-Do **not** treat raw quiz accuracy as an Elo score.
+When head-to-head challenges are implemented in Stage 2, separately specify and test a rating method using comparable match conditions and sufficient observations. Until then, use the transparent Stage 1 ranking contract in §6.1. Do not label a raw score, accuracy percentage, or bankroll as a rating.
 
-Initial implementation should support:
+### 6.3 Leaderboard filters and staged availability
 
-- Provisional ratings until a minimum match threshold (recommend **3** eligible matches before public ranking)  
-- Versioned algorithm id (start at `elo-v1` or `glicko2-v1`)  
-- Separate ratings per subject/mode  
-- Mathematics rating must not bleed into other subjects  
+Stage 1: the configured competition cohort/event only.
 
-**Workflow tip:** Ship a simple, well-tested Elo-with-provisional first if Glicko-2 implementation risk is high; keep the interface identical so the algorithm can be swapped without rewriting leaderboards.
-
-### 6.3 Leaderboard filters
-
-Users should switch between global, friends, club, event, and time windows (daily / weekly / monthly / season). Region/country only where privacy and population justify it.
-
-**Default for new users:** friends or event, not a sparse global board.
+Later stages may add friends and head-to-head rankings after Stage 2; audience and event rankings after Stages 3–4; clubs and seasonal leagues after Stage 5. Region/country rankings require a privacy review and a sufficient participant population.
 
 ### 6.4 Leaderboard integrity
 
@@ -388,6 +366,8 @@ Protect ranked matches against:
 - Clock manipulation  
 - Duplicate result submissions  
 - Suspicious ultra-fast answer patterns  
+
+These requirements describe controls to implement and test; they are not proof that off-device assistance can be prevented. Stage 1 is a fair-play competition, not a proctored examination. Do not claim to detect or prevent external calculators, AI tools, textbooks, messaging, or collusion unless an independently reviewed mechanism actually exists. Avoid invasive monitoring of a minor.
 
 Admins must be able to **invalidate** a match without deleting its audit record.
 
@@ -603,16 +583,24 @@ No unnecessary microservices.
 
 ## 14. Analytics and product measurement
 
-Instrument from day one.
+Instrument only what is needed for the current stage.
 
-- **Player:** matches started/completed, rematches, challenges, acceptance rate, WAU, return rate  
-- **Competitive:** active rivalries, friends, event participation, leaderboard visits  
-- **Audience:** join rate, predictions per viewer, completion, board return, multi-event participation  
-- **Educational:** accuracy by topic, improvement over time, error patterns, time per question  
+**Stage 1 measurements:**
+- Match starts, completions and technical cancellations.
+- Correct answers and accuracy by topic, with sample counts.
+- Answer time by question/difficulty.
+- Wager amount relative to bankroll, zero-stake timeouts and wager settlement.
+- Whether the post-match review and worked solutions were opened.
+
+Collect the minimum data needed to operate and evaluate Stage 1. Do not collect a child's real name, school, timetable, contacts, precise location or unrelated behavioural data.
+
+**Later-stage measurements (only when those features exist):**
+- Stage 2: challenges, acceptance rate, rematches and active rivalries.
+- Stage 3: audience joins, predictions and audience leaderboard return.
+- Stage 4: event participation, overlay use and connection recovery.
+- Stage 5: club and seasonal participation.
 
 Do not optimise solely for time-in-app. The educational objective is demonstrated learning and improvement.
-
----
 
 ## 15. MVP delivery sequence
 
@@ -623,13 +611,18 @@ Question bank + validation workflow, match state machine, wager system, settleme
 **Acceptance gate (all must pass under deterministic fixtures):**
 
 - A complete 10-question match plays end-to-end.  
+- The full question remains visible during wager selection and answering.  
+- If the wager window expires without a valid selection, a 0-chip/no-wager is recorded and the player can still answer.  
 - No in-match question repeats.  
 - Same seed + pack + config → same ordered question IDs.  
 - Wagers cannot change after lock.  
 - Settlement arithmetic matches golden tables (including all-in and zero-bankroll).  
 - Timeouts settle correctly under a **frozen clock**.  
 - Results survive refresh and reconnect from server state.  
-- Leaderboards and ratings match an **independent oracle** recalculation on the same event log.  
+- Academic and bankroll leaderboard views match an **independent oracle** recalculation on the same event log; no Elo/Glicko or composite risk-adjusted score is present.  
+- A second ranked attempt for the same participant/cohort is rejected unless the earlier attempt has an audited invalidation.  
+- Post-match review shows the selected answer, correctness, correct answer and validated worked solution. Any misconception note is specific to the selected answer; unsupported inferences are not shown.  
+- Topic summary displays sample counts and suppresses topic comparisons below the stated minimum sample threshold.  
 - Duplicate submits are idempotent (no double credit/charge/rate).
 
 ### Stage 2 — Challenges
@@ -666,9 +659,9 @@ Competitive logic must be testable **without flaky wall-clock or network timing*
 | **Selection seed** | Match creation records `selectionSeed`, `packId`, `selectorAlgorithmId`, ordered `questionIds[]`. Re-running selection with the same inputs must yield the same IDs. |
 | **Pure settlement** | `settleQuestion({ bankroll, stake, outcome }) → { newBankroll, delta }` is a pure function. Same inputs → same outputs. No I/O. |
 | **State machine** | Transitions are a pure function of `(state, event, now)`. Illegal transitions reject; legal ones return the next state and any side-effect commands. |
-| **Idempotency** | Submits carry an idempotency key. Replaying the same key returns the original result; bankroll and rating change once. |
+| **Idempotency** | Submits carry an idempotency key. Replaying the same key returns the original result; bankroll and academic leaderboard result change once. Player rating is not part of Stage 1. |
 | **Golden fixtures** | Commit tables of input → expected output for bankroll, zero-bankroll remainder, all-in, timeout, and illegal stake clamp. |
-| **Independent oracle** | QA (or a second module) recomputes accuracy, bankroll end-state, and ratings from the append-only event log and asserts equality with the product’s stored results. |
+| **Independent oracle** | QA (or a second module) recomputes accuracy, bankroll end-state, and Stage 1 leaderboard order from the append-only event log and asserts equality with the product’s stored results. |
 | **Frozen question pack** | Tests use a versioned fixture pack (e.g. `pack-qa-v1`) with fixed IDs and answers — not live generation. |
 | **Replay** | Given a recorded match event log, the engine can rebuild the final match snapshot bit-for-bit (same bankroll, accuracy, ordered outcomes). |
 | **No hidden RNG** | Ranked paths must not call unseeded random. If randomness is required, it goes through a seeded PRNG whose seed is stored on the match. |
@@ -694,9 +687,11 @@ Competitive logic must be testable **without flaky wall-clock or network timing*
 - Advance past deadline → still a single settlement.  
 - Submit at `deadline - 1ms` → accepted; at `deadline` or after → timeout path wins (document the inclusive boundary and test it).
 
-### 16.2 Scope of QA review
+### 16.2 Stage-scoped QA review
 
-QA must cover: state transitions, timer edges, wager arithmetic, zero-bankroll, uniqueness, version locking, ratings, leaderboard consistency, challenge fairness, prediction settlement, reconnect/duplicates, privacy/roles, minor safety, overlay leakage.
+**Stage 1 must be independently tested** for: state transitions, wager-window timeout, timer edges, wager arithmetic and accounting convention, zero-bankroll, uniqueness, version locking, question visibility, question/solution correctness, answer-specific feedback mapping, post-match review, deterministic topic ordering, leaderboard comparability, reconnect/duplicates, and privacy appropriate to the actual Stage 1 deployment.
+
+Do not make Stage 1 contingent on unbuilt Stage 2–5 functionality. Challenge fairness is tested before Stage 2; audience prediction settlement before Stage 3; live event and overlay privacy before Stage 4; clubs and leagues before Stage 5. Minor-safety requirements apply at every stage in which a minor's data or participation is handled.
 
 Defects require: ID, severity, repro steps, expected, actual, evidence, owner, resolution, retest outcome.
 
@@ -736,12 +731,12 @@ Do not build: real-money betting, crypto, cash prizes on predictions, paid entry
 
 | # | Decision | Recommended default until falsified |
 |---|----------|-------------------------------------|
-| 1 | Textbook series / exact exam topics | Curriculum-derived shared Grade 8 topics; series is a setting; label `CURRICULUM_DERIVED` |
-| 2 | Hosting / DB | Shared real computer for prototype; local persistence until multi-device results are required |
-| 3 | Rating algorithm | Versioned Elo or Glicko-2 with provisional period; start `elo-v1` if simpler |
+| 1 | Textbook series / exact exam topics | Confirm the student's actual series and semester coverage before calling the pack exam-aligned. If unconfirmed, label the pack provisional curriculum practice, not exam coverage. |
+| 2 | Hosting / DB | A single-device demo may use local persistence and must label its board local. A shared multi-device cohort leaderboard requires minimal server-side durable persistence for authoritative match state, reconnect and rankings; keep it in one application, not microservices. |
+| 3 | Rating algorithm | None in Stage 1; revisit a versioned method only when comparable head-to-head challenges ship |
 | 4 | First audience mode | Both modes designed; ship **Predict the player** first if timeboxed |
 | 5 | Live transport | Poll authoritative state until match + reconnect pass; then consider websockets |
-| 6 | Public access controls | Not public yet; pseudonym only; invite-style events; local report/block audit |
+| 6 | Public access controls | Not public yet; pseudonym only; invite-style events; local report/block audit |\n| 7 | Stage 1 participant identity | Pseudonymous participant ID only. Before a shared multi-device leaderboard is claimed, define the minimal identity/persistence mechanism; do not collect a child's real-world identity. |
 
 Document rationale on the decision log when changing any default.
 
@@ -749,17 +744,27 @@ Document rationale on the decision log when changing any default.
 
 ## 20. Definition of success
 
-The first release succeeds when:
+### Stage 1 — First playable release
 
-- A student can play a complete, fair, reliable competitive match  
-- Performance is recorded and ranked  
-- They can challenge a friend under identical conditions  
-- Viewers can run a separate prediction competition  
-- A host can run a live event with synchronised audience rankings  
-- The question bank is accurate, traceable, and extensible  
-- Repeat competition does not depend on public personal information or financial gambling  
+Stage 1 is accepted when:
+- A student can complete a fair, reliable 10-question match.
+- The question bank is correct, curriculum-scoped, traceable and independently validated.
+- Wagers settle deterministically without affecting the academic result.
+- The post-match review helps the learner understand mistakes.
+- The configured cohort leaderboard compares only comparable results.
+- Privacy and safety controls are appropriate to the actual deployment.
 
-**Central product test:** people return to beat someone, defend a ranking, settle a rivalry, or prove they are better — not to collect badges.
+Stage 1 does **not** require friend challenges, audience prediction, live streaming, clubs, seasons, AI coaching or a global leaderboard.
+
+### Later product ambition
+
+After their own staged acceptance gates, the product may add:
+- Friend challenges and rivalries.
+- Separate audience prediction competition.
+- Host-run live events and synchronised overlays.
+- Clubs, teams, leagues and seasons.
+
+**Central product test:** people return to beat someone, defend a ranking, settle a rivalry, or prove they are better — while the learning loop improves actual understanding, not just time spent in the app.
 
 ---
 
