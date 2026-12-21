@@ -333,13 +333,13 @@ Leaderboards are a primary product feature, not a later cosmetic.
 
 ### 6.1 Stage 1 leaderboard contract
 
-Stage 1 supports only the initial configured competition cohort/event. Players must be ranked from comparable results: the same question-pack version, ordered question set, time limits, and scoring rules.
+Stage 1 supports only one configured competition cohort. This is a fixed cohort/configuration, not a Stage 4 event-management feature. Players must be ranked from comparable results: the same question-pack version, ordered question set, time limits, and scoring rules.
 
 Provide two separate views:
 - **Academic result:** number correct and accuracy. Players with equal results share a rank; do not invent a skill rating from one solo match.
 - **Game result:** final bankroll, shown separately and never used as a proxy for knowledge.
 
-Do not combine accuracy and bankroll into a composite score. Do not rank players from different question sets or pack versions together unless an independently validated difficulty-equating method exists.
+Allow exactly one eligible ranked attempt per pseudonymous player for a given Stage 1 cohort/question-set version. A retry after a verified technical failure requires an auditable invalidation of the original attempt; do not silently replace results. Do not combine accuracy and bankroll into a composite score. Do not rank players from different question sets or pack versions together unless an independently validated difficulty-equating method exists.
 
 Friends, club, global, seasonal and risk-adjusted rankings are later-stage capabilities, not Stage 1 requirements.
 
@@ -583,16 +583,24 @@ No unnecessary microservices.
 
 ## 14. Analytics and product measurement
 
-Instrument from day one.
+Instrument only what is needed for the current stage.
 
-- **Player:** matches started/completed, rematches, challenges, acceptance rate, WAU, return rate  
-- **Competitive:** active rivalries, friends, event participation, leaderboard visits  
-- **Audience:** join rate, predictions per viewer, completion, board return, multi-event participation  
-- **Educational:** accuracy by topic, improvement over time, error patterns, time per question  
+**Stage 1 measurements:**
+- Match starts, completions and technical cancellations.
+- Correct answers and accuracy by topic, with sample counts.
+- Answer time by question/difficulty.
+- Wager amount relative to bankroll, zero-stake timeouts and wager settlement.
+- Whether the post-match review and worked solutions were opened.
+
+Collect the minimum data needed to operate and evaluate Stage 1. Do not collect a child's real name, school, timetable, contacts, precise location or unrelated behavioural data.
+
+**Later-stage measurements (only when those features exist):**
+- Stage 2: challenges, acceptance rate, rematches and active rivalries.
+- Stage 3: audience joins, predictions and audience leaderboard return.
+- Stage 4: event participation, overlay use and connection recovery.
+- Stage 5: club and seasonal participation.
 
 Do not optimise solely for time-in-app. The educational objective is demonstrated learning and improvement.
-
----
 
 ## 15. MVP delivery sequence
 
@@ -612,6 +620,7 @@ Question bank + validation workflow, match state machine, wager system, settleme
 - Timeouts settle correctly under a **frozen clock**.  
 - Results survive refresh and reconnect from server state.  
 - Academic and bankroll leaderboard views match an **independent oracle** recalculation on the same event log; no Elo/Glicko or composite risk-adjusted score is present.  
+- A second ranked attempt for the same participant/cohort is rejected unless the earlier attempt has an audited invalidation.  
 - Post-match review shows the selected answer, correctness, correct answer and validated worked solution. Any misconception note is specific to the selected answer; unsupported inferences are not shown.  
 - Topic summary displays sample counts and suppresses topic comparisons below the stated minimum sample threshold.  
 - Duplicate submits are idempotent (no double credit/charge/rate).
@@ -723,11 +732,11 @@ Do not build: real-money betting, crypto, cash prizes on predictions, paid entry
 | # | Decision | Recommended default until falsified |
 |---|----------|-------------------------------------|
 | 1 | Textbook series / exact exam topics | Confirm the student's actual series and semester coverage before calling the pack exam-aligned. If unconfirmed, label the pack provisional curriculum practice, not exam coverage. |
-| 2 | Hosting / DB | Shared real computer for prototype; local persistence until multi-device results are required |
+| 2 | Hosting / DB | A single-device demo may use local persistence and must label its board local. A shared multi-device cohort leaderboard requires minimal server-side durable persistence for authoritative match state, reconnect and rankings; keep it in one application, not microservices. |
 | 3 | Rating algorithm | None in Stage 1; revisit a versioned method only when comparable head-to-head challenges ship |
 | 4 | First audience mode | Both modes designed; ship **Predict the player** first if timeboxed |
 | 5 | Live transport | Poll authoritative state until match + reconnect pass; then consider websockets |
-| 6 | Public access controls | Not public yet; pseudonym only; invite-style events; local report/block audit |
+| 6 | Public access controls | Not public yet; pseudonym only; invite-style events; local report/block audit |\n| 7 | Stage 1 participant identity | Pseudonymous participant ID only. Before a shared multi-device leaderboard is claimed, define the minimal identity/persistence mechanism; do not collect a child's real-world identity. |
 
 Document rationale on the decision log when changing any default.
 
