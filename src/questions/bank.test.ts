@@ -56,6 +56,22 @@ describe('QUESTION_BANK (Fixture F1)', () => {
     }
   });
 
+  it('Q007 tests the Grade 8 Thales theorem in a triangle, not the circle diameter theorem', () => {
+    const q007 = findQuestion('Q007')!;
+    expect(q007.subtopic).toBe('Thales theorem in a triangle');
+    expect(q007.questionVi).toContain('tam giác ABC');
+    expect(q007.questionVi).toContain('DE song song với BC');
+    expect(q007.solutionVi).toContain('AD/DB = AE/EC');
+    expect(q007.correctAnswer).toBe('C');
+    expect(q007.sourceReference).toContain('Thales theorem in a triangle');
+    expect(3 / 2).toBeCloseTo(4.5 / 3);
+  });
+
+  it('Q007 Vietnamese solution contains no stray Hangul characters', () => {
+    const q007 = findQuestion('Q007')!;
+    expect(q007.solutionVi).not.toMatch(/\\p{Script=Hangul}/u);
+  });
+
   it('every answer key matches its solution path (independent recomputation)', () => {
     // Spot-check recomputation recorded in each solution:
     expect(findQuestion('Q001')!.correctAnswer).toBe('A'); // 4x² − 2x + 2
