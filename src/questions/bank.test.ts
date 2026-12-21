@@ -74,8 +74,8 @@ describe('QUESTION_BANK (Fixture F1)', () => {
     expect(q007.solutionVi).not.toMatch(/\p{Script=Hangul}/u);
   });
 
-  it('every answer key matches its solution path (independent recomputation)', () => {
-    // Spot-check recomputation recorded in each solution:
+  it('spot-checks selected answer keys against their solution paths', () => {
+    // Spot-check selected keys against independently recomputed values:
     expect(findQuestion('Q001')!.correctAnswer).toBe('A'); // 4x² − 2x + 2
     expect(findQuestion('Q002')!.correctAnswer).toBe('B'); // x² − 9
     expect(findQuestion('Q005')!.correctAnswer).toBe('D'); // 3x³ − 4x² + 6x − 7
