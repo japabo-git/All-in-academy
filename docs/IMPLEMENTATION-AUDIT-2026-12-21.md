@@ -51,6 +51,7 @@ The repository is public. Existing agent instructions correctly prohibit committ
 | AUD-010 | Medium | The specification listed anti-cheating rules that could be read as a promise to prevent off-device assistance. | A browser game cannot claim to prevent external calculators, AI, messaging or collusion without actual controls. | Fixed: describe Stage 1 as fair-play, not proctored; do not claim undelivered detection. |
 | AUD-011 | High / policy | Private chip-to-streaming-time conversion makes virtual risk affect a real privilege for a minor. | Not cash betting, but it may encourage risk-taking or make learning feel punitive. | Not silently changed. Spec requires explicit responsible-parent approval, private handling and ability to disable. Product owner/parent decision remains open. |
 | AUD-012 | High / readiness | No question-bank dataset or confirmed textbook/semester scope is in the repository. | Content coverage, answer correctness, provenance and exam alignment cannot be validated. | Open; require a verified pack and confirmed curriculum scope before calling it exam-aligned. |
+| AUD-013 | Medium | Stage 1 cohort leaderboard had no explicit attempt policy or stable participant-identity/persistence contract. | Repeated attempts can distort ranks; a local-only store cannot support a shared multi-device leaderboard. | Fixed in spec v0.2.4: one ranked attempt per pseudonymous participant/cohort; clarify local-demo versus server-backed shared leaderboard. |
 
 ## Corrections applied in product specification v0.2.4
 
@@ -63,7 +64,7 @@ The repository is public. Existing agent instructions correctly prohibit committ
 7. Split Stage 1 acceptance criteria from later product ambitions.
 8. Made QA requirements stage-specific.
 9. Clarified the fair-play limitations of an unproctored browser game.
-10. Strengthened parent control for the private streaming-time reward.
+10. Strengthened parent control for the private streaming-time reward.\n11. Added one official Stage 1 attempt per participant/cohort and clarified the persistence requirement for a shared leaderboard.\n12. Reduced Stage 1 analytics to match and learning outcomes; later-stage metrics are deferred.
 
 These are specification fixes, not application-code fixes.
 
