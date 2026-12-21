@@ -8,7 +8,8 @@ This repository is the only workspace for ALL IN ACADEMY. Do not clone a second 
 
 ## Read these before writing product code
 
-1. `docs/PRODUCT-SPEC.md` — product and implementation specification v0.2.1 (baseline)
+1. `docs/PRODUCT-SPEC.md` — product and implementation specification v0.2.4 (baseline)
+2. `docs/IMPLEMENTATION-AUDIT-2026-12-21.md` — specification audit findings and limitations; not runtime QA
 2. `brand/brand-guide.md`
 3. `brand/tokens.css`
 4. `brand/all-in-academy.tokens.json`
