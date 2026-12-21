@@ -4,7 +4,7 @@ Cloud store for ALL IN ACADEMY.
 
 ## In this repo
 
-- `docs/PRODUCT-SPEC.md` — product and implementation specification **v0.2.1** (baseline for agents)
+- `docs/PRODUCT-SPEC.md` — product and implementation specification **v0.2.3** (baseline for agents)
 - `brand/` — brand system v0.1, unpacked (guide, tokens, CSS, QA checks, reference board, original zip)
 - `inspiration/concept-board.jpg` — concept board from the brief
 - `AGENTS.md` — map for coding agents

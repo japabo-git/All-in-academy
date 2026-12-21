@@ -1,6 +1,6 @@
 # ALL IN ACADEMY — Product & Implementation Specification
 
-**Version:** 0.2.2  
+**Version:** 0.2.3  
 **Status:** Ready for coding-agent handoff  
 **Baseline:** Competitive knowledge game with player rankings, social challenges, and live audience prediction  
 **Initial launch:** Grade 8 mathematics, Vietnam  
@@ -16,6 +16,7 @@
 **Visual baseline:** Brand system pack in `brand/` and concept board in `inspiration/concept-board.jpg`. Do not invent alternate brand systems.
 
 **Revision notes**  
+- **v0.2.3:** Small learning-quality patch: preserve question visibility, interleave topic order, add structured misconception tags, and improve the existing post-match review. No new product module or match phase.
 - **v0.2.2:** Added deterministic testing contract (frozen clock, seeds, golden fixtures, pure settlement, independent oracle, replay).  
 - **v0.2.1:** Bankroll arithmetic, server authority, idempotency, Glicko-2/Elo guidance, independent validation, terminology, Stage 1 gate, open-decision defaults.
 
@@ -128,6 +129,8 @@ Implement these states:
 
 The player sees the question **before** choosing a wager (informed stake, not blind bet).
 
+**Visibility rule:** Keep the full question visible throughout wager selection and answering. Do not introduce a disappearing-question or memory-only wager mechanic in Stage 1. The player may use the wager window to assess difficulty, but must not be required to retain a hidden question in working memory.
+
 **Recommended initial timing**
 
 - Wager assessment window: **8 seconds**  
@@ -217,6 +220,31 @@ This prevents a lucky high-risk run from being presented as superior mathematica
 
 ---
 
+### 4.7 Post-match learning review (Stage 1; no new subsystem)
+
+The existing post-match feedback screen must provide a concise learning review using only the match record and question-bank metadata. This is a presentation and content-quality improvement, not an AI tutor or a new learning module.
+
+For each question, show:
+- The player's submitted answer and whether it was correct.
+- The correct answer.
+- The existing worked solution, formatted as readable steps where available.
+- A concise explanation of the relevant method or concept.
+- A common mistake / misconception note when the question has a validated applicable tag.
+
+At match level, show:
+- Overall accuracy.
+- Strongest topic **in this match**.
+- One topic to review **from this match**.
+- A short learning takeaway based on validated question metadata.
+
+Do not label a topic as mastered or weak from a single match or a tiny sample. Show topic counts alongside percentages and suppress topic comparisons where fewer than two questions were attempted in that topic. Use descriptive wording (e.g. “Strongest in this match” / “Worth reviewing”) rather than durable ability claims.
+
+Do not add a conversational coach, adaptive lesson generator, hint-card inventory, new currency, extra match phases, or additional pre-match steps in this patch.
+
+### 4.8 Question ordering (small selector adjustment)
+
+Retain the existing topic weights and difficulty distribution. Within those constraints, avoid presenting long consecutive blocks of the same topic when the question pool permits. Prefer interleaving different topics across the 10-question match. Do not sacrifice curriculum coverage, difficulty balance, or reproducibility to force alternation. The selected ordered question IDs remain locked and deterministic under the existing seed contract.
+
 ## 5. Question bank
 
 ### 5.1 Content structure
@@ -234,6 +262,7 @@ Each question record must include:
 - Correct answer  
 - Full worked solution  
 - Common mistakes  
+- Optional structured `misconception_tags[]` identifying specific error patterns a wrong answer may indicate (e.g. sign error, incorrect identity selection, distribution error). Tags must be reviewed against the worked solution; do not infer a misconception where multiple causes are plausible.  
 - Expected answer time  
 - Source classification  
 - Source reference or URL (where applicable)  
